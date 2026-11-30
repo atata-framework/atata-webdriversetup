@@ -95,11 +95,13 @@ internal static class VersionsMapReader
             .Append(version)
             .Append("\", ");
 
-        string[] driverNames = [.. versionPage.DriverLinks
+        string[] driverNames = [
+            .. versionPage.DriverLinks
             .Skip(1)
             .Value
             .SkipLast(1)
-            .Select(x => x.Content.Value)];
+            .Select(x => x.Content.Value)
+        ];
 
         bool addJoinOperator = false;
 

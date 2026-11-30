@@ -82,7 +82,7 @@ public class XmlFileDriverVersionCache : IDriverVersionCache
             item.SetAttributeValue(TimestampAttributeName, DateTime.UtcNow.ToString(TimestampFormat, CultureInfo.InvariantCulture));
 
             document.Save(_filePath);
-            return driverVersion!;
+            return driverVersion;
         }
         else
         {

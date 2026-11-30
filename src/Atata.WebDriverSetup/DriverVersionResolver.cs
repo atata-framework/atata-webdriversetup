@@ -61,9 +61,11 @@ internal sealed class DriverVersionResolver
             string? installedVersion = await installedBrowserVersionResolver.GetInstalledBrowserVersionAsync(cancellationToken)
                 .ConfigureAwait(false);
 
+#pragma warning disable CS8604 // Possible null reference argument.
             if (!string.IsNullOrWhiteSpace(installedVersion))
-                return await ResolveByBrowserVersionAsync(installedVersion!, cancellationToken)
+                return await ResolveByBrowserVersionAsync(installedVersion, cancellationToken)
                     .ConfigureAwait(false);
+#pragma warning restore CS8604 // Possible null reference argument.
         }
 
         return null;
