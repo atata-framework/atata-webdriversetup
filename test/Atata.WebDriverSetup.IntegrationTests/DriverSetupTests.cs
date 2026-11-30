@@ -51,17 +51,17 @@ public sealed class DriverSetupTests : IntegrationTestFixture
     }
 
     [TestCaseSource(typeof(BrowserNameSets), nameof(BrowserNameSets.ContainsNullValue))]
-    public void AutoSetUpAsync_ThrowsArgumentNullException(string[] browserNames) =>
-        Assert.ThrowsAsync<ArgumentNullException>(() =>
+    public async Task AutoSetUpAsync_ThrowsArgumentNullException(string[] browserNames) =>
+        await Assert.ThrowsAsync<ArgumentNullException>(() =>
             DriverSetup.AutoSetUpAsync(browserNames));
 
     [TestCaseSource(typeof(BrowserNameSets), nameof(BrowserNameSets.ContainsUnsupportedValue))]
-    public void AutoSetUpAsync_ThrowsArgumentException(string[] browserNames)
+    public async Task AutoSetUpAsync_ThrowsArgumentException(string[] browserNames)
     {
-        var exception = Assert.ThrowsAsync<ArgumentException>(() =>
+        var exception = await Assert.ThrowsAsync<ArgumentException>(() =>
             DriverSetup.AutoSetUpAsync(browserNames))!;
 
-        exception.Message.Should().ContainEquivalentOf("unsupported");
+        exception!.Message.Should().ContainEquivalentOf("unsupported");
     }
 
     [TestCaseSource(typeof(BrowserNameSets), nameof(BrowserNameSets.Valid))]
