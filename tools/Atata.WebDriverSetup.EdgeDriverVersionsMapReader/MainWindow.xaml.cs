@@ -32,7 +32,36 @@ public partial class MainWindow : Window
 
         if (!string.IsNullOrWhiteSpace(browserVersion))
         {
-            ResultTextBox.Text = VersionsMapReader.Run(browserVersion);
+            ResultTextBox.Text = "Reading...";
+            ResultTextBox.IsEnabled = false;
+            ResultTextBox.Foreground = System.Windows.Media.Brushes.Green;
+
+            ReadButton.IsEnabled = false;
+
+            Task.Run(() =>
+            {
+                string result;
+
+                try
+                {
+                    result = VersionsMapReader.Run(browserVersion);
+                }
+                catch (Exception exception)
+                {
+                    result = exception.ToString();
+                }
+
+                Dispatcher.Invoke(() =>
+                {
+                    ResultTextBox.Foreground = System.Windows.Media.Brushes.Black;
+                    ResultTextBox.IsEnabled = true;
+                    ResultTextBox.Text = string.IsNullOrWhiteSpace(result)
+                        ? "No data"
+                        : result;
+
+                    ReadButton.IsEnabled = true;
+                });
+            });
         }
     }
 }
